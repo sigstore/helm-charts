@@ -22,6 +22,8 @@ namespace:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
+extraVolumes: []
+extraVolumeMounts: []
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -86,6 +88,7 @@ lifecycle:
 
 nodeSelector:
   iam.gke.io/gke-metadata-server-enabled: "true"   # support workload identity
+disableNodeSelector: false
 
 tolerations: []
 
@@ -136,6 +139,7 @@ server:
       key: fulcio
       mountPath: /etc/fulcio
       mountSubPath: roots.pem
+    secret: {}
   witnessing: {}
     # witnessTimeout: "5s"
     # witnessPolicy: ""

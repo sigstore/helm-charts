@@ -146,6 +146,9 @@ spec:
               mountPath: "/var/run/grpc-tls"
               readOnly: true
            {{- end }}
+          {{- with .Values.server.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
     {{- if .Values.server.resources }}
           resources:
 {{ toYaml .Values.server.resources | indent 12 }}
@@ -190,6 +193,9 @@ spec:
                 path: cert.pem
               - key: {{ .Values.server.grpcSvcTLS.keyField }}
                 path: key.pem
+        {{- end }}
+        {{- with .Values.server.extraVolumes }}
+          {{- toYaml . | nindent 8 }}
         {{- end }}
     {{- if .Values.server.nodeSelector }}
       nodeSelector:

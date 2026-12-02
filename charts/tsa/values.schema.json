@@ -37,6 +37,14 @@
                     "type": "array",
                     "description": "Additional args to append to the server's args array"
                 },
+                "extraVolumeMounts": {
+                    "type": "array",
+                    "description": "Additional server Pod volume mounts."
+                },
+                "extraVolumes": {
+                    "type": "array",
+                    "description": "Additional server Pod volumes."
+                },
                 "affinity": {
                     "properties": {},
                     "type": "object"

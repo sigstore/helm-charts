@@ -152,6 +152,8 @@ server:
   podLabels: {}
   extraArgs: []
   extraEnv: []
+  extraVolumes: []
+  extraVolumeMounts: []
   securityContext:
     runAsNonRoot: true
     runAsUser: 65533

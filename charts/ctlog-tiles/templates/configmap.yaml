@@ -1,4 +1,4 @@
-{{- if (.Values.server.fulcio).configMap }}
+{{- if and (.Values.server.fulcio).configMap (not (.Values.server.fulcio).secret) }}
 ---
 apiVersion: v1
 kind: ConfigMap

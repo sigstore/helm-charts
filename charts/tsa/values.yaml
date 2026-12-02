@@ -8,6 +8,8 @@ server:
   svcPort: 80
   secret: tsa-server-secret
   additionalArgs: []
+  extraVolumes: []
+  extraVolumeMounts: []
   configMap:
     additionalKeys: {}
   logging:

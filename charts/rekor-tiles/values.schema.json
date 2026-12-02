@@ -293,6 +293,21 @@
         }
       }
     },
+    "disableNodeSelector": {
+      "type": "boolean"
+    },
+    "extraVolumeMounts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "extraVolumes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "tolerations": {
       "type": "array",
       "items": {}
@@ -455,6 +470,9 @@
         "properties": {
           "platform": {
             "const": "gke"
+          },
+          "disableNodeSelector": {
+            "const": false
           }
         }
       },
