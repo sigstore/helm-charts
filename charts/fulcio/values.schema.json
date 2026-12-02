@@ -234,6 +234,14 @@
                 "affinity": {
                     "type": "object"
                 },
+                "extraVolumeMounts": {
+                    "type": "array",
+                    "description": "Additional server Pod volume mounts."
+                },
+                "extraVolumes": {
+                    "type": "array",
+                    "description": "Additional server Pod volumes."
+                },
                 "args": {
                     "type": "object",
                     "properties": {
