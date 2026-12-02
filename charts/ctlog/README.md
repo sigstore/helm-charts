@@ -1,6 +1,6 @@
 # ctlog
 
-![Version: 0.2.72](https://img.shields.io/badge/Version-0.2.72-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.42](https://img.shields.io/badge/AppVersion-0.7.42-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.42](https://img.shields.io/badge/AppVersion-0.7.42-informational?style=flat-square)
 
 Certificate Log
 
@@ -75,6 +75,8 @@ Certificate Log
 | server.config.treeID | string | `""` |  |
 | server.extraArgs | list | `[]` |  |
 | server.extraEnv | list | `[]` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.image.pullPolicy | string | `"IfNotPresent"` |  |
 | server.image.registry | string | `"ghcr.io"` |  |
 | server.image.repository | string | `"sigstore/scaffolding/ct_server"` |  |
