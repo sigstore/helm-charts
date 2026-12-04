@@ -7,7 +7,7 @@ serviceAccount:
   annotations: {}
 spec:
   replicaCount: 1
-  image: ghcr.io/sigstore/sigstore-probers/prober:v1.0.4@sha256:72a2cb2cabfdf63d869d0ce4125f17dcee19c04f00ca0e97ccb80cce1bcd3ec9
+  image: ghcr.io/sigstore/sigstore-probers/prober:v1.0.5@sha256:5ef57e07b5776f16131bfccdba118ac455d069df572129ba3ba5bf3000aca6f7
   imagePullPolicy: Always
   matchLabels:
     app: sigstore-prober
