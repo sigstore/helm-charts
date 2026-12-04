@@ -105,6 +105,7 @@ Certificate Log
 | server.podAnnotations."prometheus.io/port" | string | `"6963"` |  |
 | server.podAnnotations."prometheus.io/scrape" | string | `"true"` |  |
 | server.podDisruptionBudget.enabled | bool | `false` |  |
+| server.podDisruptionBudget.spec | object | `{}` |  |
 | server.podLabels | object | `{}` |  |
 | server.portHTTP | int | `6962` |  |
 | server.portHTTPMetrics | int | `6963` |  |
