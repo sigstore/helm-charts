@@ -93,6 +93,7 @@ Kubernetes: `>=1.29.0-0`
 | logServer.nodeSelector | object | `{}` |  |
 | logServer.podAnnotations | object | `{}` |  |
 | logServer.podDisruptionBudget.enabled | bool | `false` |  |
+| logServer.podDisruptionBudget.spec | object | `{}` |  |
 | logServer.podLabels | object | `{}` |  |
 | logServer.portHTTP | int | `8090` |  |
 | logServer.portRPC | int | `8091` |  |
@@ -132,6 +133,7 @@ Kubernetes: `>=1.29.0-0`
 | logSigner.nodeSelector | object | `{}` |  |
 | logSigner.podAnnotations | object | `{}` |  |
 | logSigner.podDisruptionBudget.enabled | bool | `false` |  |
+| logSigner.podDisruptionBudget.spec | object | `{}` |  |
 | logSigner.podLabels | object | `{}` |  |
 | logSigner.portHTTP | int | `8090` |  |
 | logSigner.portRPC | int | `8091` |  |

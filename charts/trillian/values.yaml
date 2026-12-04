@@ -160,9 +160,10 @@ logServer:
     annotations: {}
   podDisruptionBudget:
     enabled: false
-    # minAvailable: 1
-    # maxUnavailable: 1
-    # unhealthyPodEvictionPolicy: IfHealthyBudget
+    spec: {}
+      # minAvailable: 1
+      # maxUnavailable: 1
+      # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 logSigner:
   enabled: true
@@ -208,9 +209,10 @@ logSigner:
     annotations: {}
   podDisruptionBudget:
     enabled: false
-    # minAvailable: 1
-    # maxUnavailable: 1
-    # unhealthyPodEvictionPolicy: IfHealthyBudget
+    spec: {}
+      # minAvailable: 1
+      # maxUnavailable: 1
+      # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 createdb:
   enabled: true
