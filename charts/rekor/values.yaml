@@ -231,6 +231,11 @@ server:
   tolerations: []
   nodeSelector: {}
   affinity: {}
+  podDisruptionBudget:
+    enabled: false
+    # minAvailable: 1
+    # maxUnavailable: 1
+    # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 createtree:
   name: createtree
