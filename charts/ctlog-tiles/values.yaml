@@ -85,16 +85,19 @@ lifecycle:
     sleep:
       seconds: 15
 
+# Optional Kubernetes scheduling constraints; independent of image.flavor.
+# Set to null to omit the node selector.
 nodeSelector: {}
 
 tolerations: []
 
 affinity: {}
 
-neg:
-  http:
-    name: ""
-    port: 80
+# Optional GKE NEG annotation configuration; disabled by default.
+neg: null
+  # http:
+  #   name: ""
+  #   port: 80
 
 # Server arguments
 server:

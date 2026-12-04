@@ -166,12 +166,9 @@ spec:
           configMap:
             name: {{ .Values.server.witnessing.configMapName }}
 {{- end }}
-      {{- if .Values.nodeSelector }}
+      {{- with .Values.nodeSelector }}
       nodeSelector:
-        {{- toYaml .Values.nodeSelector | nindent 8 }}
-      {{- else if eq .Values.image.flavor "gcp" }}
-      nodeSelector:
-        iam.gke.io/gke-metadata-server-enabled: "true"
+        {{- toYaml . | nindent 8 }}
       {{- end }}
       {{- with .Values.affinity }}
       affinity:

@@ -109,7 +109,10 @@
             }
         },
         "neg": {
-            "type": "object",
+            "type": [
+                "object",
+                "null"
+            ],
             "properties": {
                 "http": {
                     "type": "object",
@@ -125,7 +128,10 @@
             }
         },
         "nodeSelector": {
-            "type": "object",
+            "type": [
+                "object",
+                "null"
+            ],
             "properties": {
                 "iam.gke.io/gke-metadata-server-enabled": {
                     "type": "string"

@@ -76,16 +76,31 @@ server:
 
 ## Using the GCP backend
 
-The deployment needs to be running in a GKE cluster with workload identity
-enabled and with permission to access secrets, storage objects, and Spanner
-databases.
-
 In values.yaml, set `image.flavor` to `"gcp"`.
 
-When using the GCP flavor, the chart defaults `nodeSelector` to
-`iam.gke.io/gke-metadata-server-enabled: "true"` for GKE Workload Identity.
-Set `nodeSelector` explicitly to override this default. The POSIX and AWS
-flavors do not receive this GKE-specific selector automatically.
+The flavor selects the TesseraCT build and its storage backends; it does not
+select the hosting platform. To use GKE Workload Identity, enable it for the
+cluster and grant the workload permission to access secrets, storage objects,
+and Spanner databases. Configure the GKE metadata-server selector explicitly
+when running on GKE:
+
+```yml
+nodeSelector:
+  iam.gke.io/gke-metadata-server-enabled: "true"
+```
+
+The chart does not set a platform-specific node selector by default. Configure
+`nodeSelector` for your cluster as needed.
+
+The GKE NEG service annotation is disabled by default. Configure `neg` to enable
+it on a GKE Service:
+
+```yml
+neg:
+  http:
+    name: ctlog-tiles
+    port: 80
+```
 
 Create a Spanner instance and database in GCP:
 
@@ -113,7 +128,7 @@ gcloud secrets create tesseract-public --data-file=/path/to/pubkey.pem
 
 Configure the Spanner path, bucket, and signer keys in values.yaml:
 
-```
+```yml
 server:
   ...
   gcp:
@@ -126,9 +141,10 @@ server:
 
 ## Using the AWS backend
 
-In values.yaml, set `image.flavor` to `"aws"`. The chart omits its default GKE metadata-server node selector and GKE NEG
-service annotation for the AWS flavor. Set `nodeSelector` explicitly if your
-AWS nodes need a selector.
+In values.yaml, set `image.flavor` to `"aws"`. The flavor selects the TesseraCT
+build and AWS storage backend, not the hosting platform. The chart does not set
+a node selector or the GKE NEG service annotation by default. Configure
+`nodeSelector` for your cluster as needed.
 
 For static AWS credentials, create a Kubernetes Secret in the chart's namespace.
 For EKS, prefer an IAM role attached to the service account and omit the
@@ -149,10 +165,10 @@ kubectl -n ctlog-tiles-system create secret generic ctlog-tiles-signer \
 Configure the bucket, region, optional S3 endpoint, credentials Secret, database
 connection, and file-based signer in values.yaml:
 
-```
+```yml
 image:
   flavor: aws
-nodeSelector: {}
+nodeSelector: null
 serviceAccount:
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/ctlog-tiles
@@ -233,8 +249,7 @@ reads a custom S3 endpoint from `AWS_ENDPOINT_URL_S3`.
 | nameOverride | string | `""` |  |
 | namespace.create | bool | `false` |  |
 | namespace.name | string | `"ctlog-tiles-system"` |  |
-| neg.http.name | string | `""` |  |
-| neg.http.port | int | `80` |  |
+| neg | string | `nil` |  |
 | nodeSelector | object | `{}` |  |
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
