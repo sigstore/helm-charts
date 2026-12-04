@@ -119,6 +119,7 @@ helm uninstall [RELEASE_NAME]
 | server.name | string | `"server"` |  |
 | server.nodeSelector | object | `{}` |  |
 | server.podDisruptionBudget.enabled | bool | `false` |  |
+| server.podDisruptionBudget.spec | object | `{}` |  |
 | server.replicaCount | int | `1` |  |
 | server.secret | string | `"tsa-server-secret"` |  |
 | server.securityContext.runAsNonRoot | bool | `true` |  |
