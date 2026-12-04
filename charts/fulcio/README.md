@@ -179,6 +179,7 @@ helm uninstall [RELEASE_NAME]
 | server.name | string | `"server"` |  |
 | server.nodeSelector | object | `{}` |  |
 | server.podDisruptionBudget.enabled | bool | `false` |  |
+| server.podDisruptionBudget.spec | object | `{}` |  |
 | server.podLabels | object | `{}` | Additional labels to add to the server pod |
 | server.readinessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/healthz","port":5555,"scheme":"HTTP"},"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1}` | Readiness probe for the fulcio server container. `httpGet.port` should match `server.args.port`. |
 | server.replicaCount | int | `1` |  |
