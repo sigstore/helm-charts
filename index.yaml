@@ -21600,6 +21600,27 @@ entries:
   - annotations:
       artifacthub.io/images: |
         - name: sigstore-prober
+          image: ghcr.io/sigstore/sigstore-probers/prober:v1.0.5@sha256:5ef57e07b5776f16131bfccdba118ac455d069df572129ba3ba5bf3000aca6f7
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 1.0.5
+    created: "2026-12-04T23:51:47.753075034Z"
+    description: Sigstore API Endpoint Prober
+    digest: 77e0170ad5560f6a41c1ea3f723ffda36727bf5b11655c14bf9db34655fc2183
+    home: https://sigstore.dev/
+    keywords:
+    - security
+    - prober
+    maintainers:
+    - name: The Sigstore Authors
+    name: sigstore-prober
+    type: application
+    urls:
+    - https://github.com/sigstore/helm-charts/releases/download/sigstore-prober-0.3.5/sigstore-prober-0.3.5.tgz
+    version: 0.3.5
+  - annotations:
+      artifacthub.io/images: |
+        - name: sigstore-prober
           image: ghcr.io/sigstore/sigstore-probers/prober:v1.0.4@sha256:72a2cb2cabfdf63d869d0ce4125f17dcee19c04f00ca0e97ccb80cce1bcd3ec9
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
@@ -27565,4 +27586,4 @@ entries:
     urls:
     - https://github.com/sigstore/helm-charts/releases/download/updatetree-0.0.1/updatetree-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-04T23:30:24.485847833Z"
+generated: "2026-12-04T23:51:47.753789611Z"
