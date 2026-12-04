@@ -93,9 +93,10 @@ affinity: {}
 
 podDisruptionBudget:
   enabled: false
-  # minAvailable: 1
-  # maxUnavailable: 1
-  # unhealthyPodEvictionPolicy: IfHealthyBudget
+  spec: {}
+    # minAvailable: 1
+    # maxUnavailable: 1
+    # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 neg:
   http:
