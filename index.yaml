@@ -12722,6 +12722,36 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 2.4.9
+    created: "2026-12-05T21:05:35.164556107Z"
+    description: Part of the sigstore project, Rekor v2 (Rekor on tiles) is a signature
+      transparency log
+    digest: 75f8873f5884f7bb70d90c8bd58eaf6300591bd2606a9853d189540c35c5f8b4
+    home: https://sigstore.dev/
+    keywords:
+    - security
+    - transparency logs
+    maintainers:
+    - name: The Sigstore Authors
+    name: rekor-tiles
+    sources:
+    - https://github.com/sigstore/rekor-tiles
+    type: application
+    urls:
+    - https://github.com/sigstore/helm-charts/releases/download/rekor-tiles-1.4.0/rekor-tiles-1.4.0.tgz
+    version: 1.4.0
+  - annotations:
+      artifacthub.io/images: |
+        - name: rekor-tiles-gcp
+          image: ghcr.io/sigstore/rekor-tiles/gcp:v2.4.9@sha256:b0ce99091e2bdd6081c47697371457370519760a647d849716c3d05ad58659fc
+        - name: rekor-tiles-posix
+          image: ghcr.io/sigstore/rekor-tiles/posix:v2.4.9@sha256:58eb92ebd3b7259c1c2683d593adbf623fc9ff338cc5f7dc0d596c14a2548489
+        - name: rekor-tiles-aws
+          image: ghcr.io/sigstore/rekor-tiles/aws:v2.4.9@sha256:51a8b869a308818c94cffd2757d28bdb43f3af7c350472a6f813339597355617
+        - name: rekor-tiles-gcpcloudsql
+          image: ghcr.io/sigstore/rekor-tiles/gcpcloudsql:v2.4.9@sha256:4bc76db070cb0c667ab811130376901ed26d8b1c82623d51559406b0581772a2
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.4.9
     created: "2026-12-04T23:30:24.48303178Z"
     description: Part of the sigstore project, Rekor v2 (Rekor on tiles) is a signature
       transparency log
@@ -27817,4 +27847,4 @@ entries:
     urls:
     - https://github.com/sigstore/helm-charts/releases/download/updatetree-0.0.1/updatetree-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T14:36:27.925394827Z"
+generated: "2026-12-05T21:05:35.165992782Z"
