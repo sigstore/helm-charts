@@ -158,6 +158,12 @@ logServer:
     create: true
     name: ""
     annotations: {}
+  podDisruptionBudget:
+    enabled: false
+    spec: {}
+      # minAvailable: 1
+      # maxUnavailable: 1
+      # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 logSigner:
   enabled: true
@@ -201,6 +207,12 @@ logSigner:
     create: true
     name: ""
     annotations: {}
+  podDisruptionBudget:
+    enabled: false
+    spec: {}
+      # minAvailable: 1
+      # maxUnavailable: 1
+      # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 createdb:
   enabled: true
