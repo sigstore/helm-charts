@@ -25766,6 +25766,28 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: 2.2.2
+    created: "2026-12-05T12:19:34.277453263Z"
+    description: 'Timestamp Authority issuing RFC3161 signed timestamps. '
+    digest: 6e88d5cf8cc5f9cb1a292ff5fa99a0d7f4f298f361635e8f3c96e57d4832004b
+    home: https://sigstore.dev/
+    keywords:
+    - security
+    - timestamp
+    maintainers:
+    - name: The Sigstore Authors
+    name: tsa
+    type: application
+    urls:
+    - https://github.com/sigstore/helm-charts/releases/download/tsa-2.2.0/tsa-2.2.0.tgz
+    version: 2.2.0
+  - annotations:
+      artifacthub.io/images: |
+        - name: tsa
+          # crane digest ghcr.io/sigstore/timestamp-server:v2.2.2
+          image: ghcr.io/sigstore/timestamp-server:v2.2.2@sha256:f51add454ad771fc1268d9b77ac82a3510928ef955b3c02dbd6a728152ba9fc0
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.2.2
     created: "2026-11-22T19:23:27.277052213Z"
     description: 'Timestamp Authority issuing RFC3161 signed timestamps. '
     digest: dcb4c4a642e092120e32f19b92491280b853ff3b814192f8886172360e763bb6
@@ -27701,4 +27723,4 @@ entries:
     urls:
     - https://github.com/sigstore/helm-charts/releases/download/updatetree-0.0.1/updatetree-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T12:19:07.431983198Z"
+generated: "2026-12-05T12:19:34.27845456Z"
