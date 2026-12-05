@@ -2557,6 +2557,31 @@ entries:
       artifacthub.io/license: Apache-2.0
     apiVersion: v2
     appVersion: v0.1.2
+    created: "2026-12-05T12:24:27.11588148Z"
+    description: Tiles-based certificate log (TesseraCT)
+    digest: 5946f85cb945c56eca95802eb32fdce13423cfc77b1d389a60db677acb59bf47
+    home: https://sigstore.dev
+    keywords:
+    - security
+    - certificate transparency
+    maintainers:
+    - name: The Sigstore Authors
+    name: ctlog-tiles
+    sources:
+    - https://github.com/transparency-dev/tesseract
+    type: application
+    urls:
+    - https://github.com/sigstore/helm-charts/releases/download/ctlog-tiles-0.2.0/ctlog-tiles-0.2.0.tgz
+    version: 0.2.0
+  - annotations:
+      artifacthub.io/images: |
+        - name: tesseract-posix
+          image: ghcr.io/transparency-dev/tesseract/posix:v0.1.2@sha256:b044edd2388857dfc590381ff526214dfea93c6eeb61f632e58633cac2330935
+        - name: tesseract-gcp
+          image: ghcr.io/transparency-dev/tesseract/gcp:v0.1.2@sha256:37f1e3fb7f511f8c4bacec43e22fb52fb631f77fadb10de8bbf1560594c96fbe
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: v0.1.2
     created: "2026-11-23T16:56:17.61209932Z"
     description: Tiles-based certificate log (TesseraCT)
     digest: 02df09b3be8520f58451d415fd9b8d7125a3afeced9115c48a1e2cfe57985bc6
@@ -27750,4 +27775,4 @@ entries:
     urls:
     - https://github.com/sigstore/helm-charts/releases/download/updatetree-0.0.1/updatetree-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-05T12:22:55.07834773Z"
+generated: "2026-12-05T12:24:27.117849661Z"
