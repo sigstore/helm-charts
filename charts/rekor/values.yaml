@@ -220,6 +220,8 @@ server:
   resources: {}
   extraArgs: []
   extraEnv: []
+  extraVolumes: []
+  extraVolumeMounts: []
   gomemlimit: ""
   serviceAccount:
     create: true

@@ -50,6 +50,9 @@ spec:
             - name: keys
               mountPath: "/ctfe-keys"
               readOnly: true
+          {{- with .Values.server.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
 {{- include "ctlog.containerPorts" .Values.server.service.ports | indent 12 }}
     {{- if .Values.server.resources }}
@@ -68,6 +71,9 @@ spec:
         - name: keys
           secret:
             secretName: {{ .Values.createctconfig.secret | default (printf "%s-secret" (include "ctlog.fullname" .)) }}
+      {{- with .Values.server.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       {{- if .Values.server.nodeSelector }}
       nodeSelector:
 {{ toYaml .Values.server.nodeSelector | indent 8 }}

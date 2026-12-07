@@ -134,6 +134,8 @@ server:
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| extraVolumeMounts | list | `[]` |  |
+| extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
 | image.flavor | string | `"posix"` |  |
 | image.gcpSHA | string | `"sha256:37f1e3fb7f511f8c4bacec43e22fb52fb631f77fadb10de8bbf1560594c96fbe"` |  |
@@ -175,6 +177,7 @@ server:
 | server.fulcio.configMap.name | string | `"fulcio-roots"` |  |
 | server.fulcio.path | string | `"/etc/fulcio/roots.pem"` |  |
 | server.fulcio.rootPEM | string | `""` |  |
+| server.fulcio.secret | object | `{}` |  |
 | server.gcp | object | `{}` |  |
 | server.hostname | string | `"localhost"` |  |
 | server.http.port | string | `"6962"` |  |

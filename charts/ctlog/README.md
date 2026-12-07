@@ -75,6 +75,8 @@ Certificate Log
 | server.config.treeID | string | `""` |  |
 | server.extraArgs | list | `[]` |  |
 | server.extraEnv | list | `[]` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.image.pullPolicy | string | `"IfNotPresent"` |  |
 | server.image.registry | string | `"ghcr.io"` |  |
 | server.image.repository | string | `"sigstore/scaffolding/ct_server"` |  |

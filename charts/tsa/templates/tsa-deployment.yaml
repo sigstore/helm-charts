@@ -85,6 +85,9 @@ spec:
               mountPath: "/var/run/tsa-secrets"
               readOnly: true
            {{- end }}
+          {{- with .Values.server.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
     {{- if .Values.server.resources }}
           resources:
 {{ toYaml .Values.server.resources | indent 12 }}
@@ -108,6 +111,9 @@ spec:
             items:
               - key: private
                 path: key.pem
+        {{- end }}
+        {{- with .Values.server.extraVolumes }}
+          {{- toYaml . | nindent 8 }}
         {{- end }}
     {{- if .Values.server.nodeSelector }}
       nodeSelector:

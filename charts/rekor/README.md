@@ -164,6 +164,8 @@ Kubernetes: `>=1.29.0-0`
 | server.enabled | bool | `true` |  |
 | server.extraArgs | list | `[]` |  |
 | server.extraEnv | list | `[]` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.gomemlimit | string | `""` |  |
 | server.image.pullPolicy | string | `"IfNotPresent"` |  |
 | server.image.registry | string | `"ghcr.io"` |  |

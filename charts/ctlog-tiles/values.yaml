@@ -22,6 +22,8 @@ namespace:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
+extraVolumes: []
+extraVolumeMounts: []
 
 serviceAccount:
   # Specifies whether a service account should be created
@@ -143,6 +145,7 @@ server:
       key: fulcio
       mountPath: /etc/fulcio
       mountSubPath: roots.pem
+    secret: {}
   witnessing: {}
     # witnessTimeout: "5s"
     # witnessPolicy: ""

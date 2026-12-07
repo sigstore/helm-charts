@@ -65,7 +65,7 @@ spec:
             {{- with .Values.server.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
-{{- if or ((.Values.server.posix).privateKey).secret (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing }}
+{{- if or ((.Values.server.posix).privateKey).secret (.Values.server.fulcio).configMap (.Values.server.fulcio).secret (.Values.server.posix).storageDir .Values.server.witnessing .Values.extraVolumeMounts }}
           volumeMounts:
 {{- end }}
 {{- if ((.Values.server.posix).privateKey).secret }}
@@ -73,7 +73,11 @@ spec:
               mountPath: {{ (.Values.server.posix.privateKey.secret).mountPath }}
               readOnly: true
 {{- end }}
-{{- if ((.Values.server.fulcio).configMap) }}
+{{- if (.Values.server.fulcio).secret }}
+            - name: fulcio-roots
+              mountPath: {{ .Values.server.fulcio.secret.mountPath }}
+              readOnly: true
+{{- else if (.Values.server.fulcio).configMap }}
             - name: {{ .Values.server.fulcio.configMap.name }}
               mountPath: {{ .Values.server.fulcio.configMap.mountPath }}
               readOnly: true
@@ -86,8 +90,11 @@ spec:
             - name: witness-config
               mountPath: /etc/witness-config
 {{- end }}
+          {{- with .Values.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
-{{- if or ((.Values.server.posix).privateKey).secret (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing }}
+{{- if or ((.Values.server.posix).privateKey).secret (.Values.server.fulcio).configMap (.Values.server.fulcio).secret (.Values.server.posix).storageDir .Values.server.witnessing .Values.extraVolumes }}
       volumes:
 {{- end }}
 {{- if ((.Values.server.posix).privateKey).secret }}
@@ -98,7 +105,14 @@ spec:
               - key: {{ .Values.server.posix.privateKey.secret.key }}
                 path: {{ .Values.server.posix.privateKey.secret.mountSubPath }}
 {{- end }}
-{{- if (.Values.server.fulcio).configMap }}
+{{- if (.Values.server.fulcio).secret }}
+        - name: fulcio-roots
+          secret:
+            secretName: {{ .Values.server.fulcio.secret.name }}
+            items:
+              - key: {{ .Values.server.fulcio.secret.key }}
+                path: {{ .Values.server.fulcio.secret.mountSubPath }}
+{{- else if (.Values.server.fulcio).configMap }}
         - name: {{ .Values.server.fulcio.configMap.name }}
           configMap:
             name: {{ .Values.server.fulcio.configMap.name }}
@@ -115,6 +129,9 @@ spec:
           configMap:
             name: {{ .Values.server.witnessing.configMapName }}
 {{- end }}
+      {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}

@@ -5,6 +5,18 @@
         "affinity": {
             "type": "object"
         },
+        "extraVolumeMounts": {
+            "type": "array",
+            "items": {
+                "type": "object"
+            }
+        },
+        "extraVolumes": {
+            "type": "array",
+            "items": {
+                "type": "object"
+            }
+        },
         "podDisruptionBudget": {
             "type": "object",
             "properties": {
@@ -225,6 +237,23 @@
                     "type": "object",
                     "properties": {
                         "configMap": {
+                            "type": "object",
+                            "properties": {
+                                "key": {
+                                    "type": "string"
+                                },
+                                "mountPath": {
+                                    "type": "string"
+                                },
+                                "mountSubPath": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "secret": {
                             "type": "object",
                             "properties": {
                                 "key": {

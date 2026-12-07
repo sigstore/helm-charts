@@ -161,6 +161,9 @@ spec:
             - mountPath: {{ .Values.mysql.gcp.cloudsql.unixDomainSocket.path }}
               name: cloud-sql-proxy-unix-domain-socket
 {{- end }}
+          {{- with .Values.server.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
 {{- if .Values.server.livenessProbe }}
           livenessProbe:
 {{ toYaml .Values.server.livenessProbe | indent 12 }}
@@ -229,3 +232,6 @@ spec:
         - name: cloud-sql-proxy-unix-domain-socket
           emptyDir: {}
 {{- end }}
+      {{- with .Values.server.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

@@ -57,6 +57,8 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
+| extraVolumeMounts | list | `[]` |  |
+| extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
 | image.awsSHA | string | `"sha256:51a8b869a308818c94cffd2757d28bdb43f3af7c350472a6f813339597355617"` |  |
 | image.flavor | string | `"gcp"` |  |

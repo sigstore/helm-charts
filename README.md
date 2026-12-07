@@ -11,6 +11,9 @@ Charts are available in the following formats:
 * [Chart Repository](https://helm.sh/docs/topics/chart_repository/)
 * [OCI Artifacts](https://helm.sh/docs/topics/registries/)
 
+For workloads connecting to TLS endpoints signed by a private CA, see the
+[custom CA bundle guide](CUSTOM-CA.md).
+
 ## Contribute
 
 :heart: Planning to contribute? Please following our [contributing guidelines](CONTRIBUTING.md) to have your contribution smoothly flowing into this project.

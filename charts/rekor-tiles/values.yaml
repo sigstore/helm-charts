@@ -32,6 +32,8 @@ namespace:
 imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
+extraVolumes: []
+extraVolumeMounts: []
 
 serviceAccount:
   # Specifies whether a service account should be created

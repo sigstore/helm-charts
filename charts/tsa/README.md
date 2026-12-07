@@ -105,6 +105,8 @@ helm uninstall [RELEASE_NAME]
 | server.args.tink_key_resource | string | `"resource"` |  |
 | server.configMap.additionalKeys | object | `{}` |  |
 | server.env.GOOGLE_APPLICATION_CREDENTIALS | string | `""` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.image.pullPolicy | string | `"IfNotPresent"` |  |
 | server.image.registry | string | `"ghcr.io"` |  |
 | server.image.repository | string | `"sigstore/timestamp-server"` |  |
