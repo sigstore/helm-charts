@@ -155,6 +155,8 @@ server:
 | neg.http.port | int | `80` |  |
 | nodeSelector."iam.gke.io/gke-metadata-server-enabled" | string | `"true"` |  |
 | podAnnotations | object | `{}` |  |
+| podDisruptionBudget.enabled | bool | `false` |  |
+| podDisruptionBudget.spec | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{}` |  |
 | readinessProbe.httpGet.path | string | `"/healthz"` |  |

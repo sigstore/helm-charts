@@ -2,7 +2,7 @@
 
 <!-- This README.md is generated. Please edit README.md.gotmpl -->
 
-![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.7](https://img.shields.io/badge/AppVersion-2.4.7-informational?style=flat-square)
+![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.9](https://img.shields.io/badge/AppVersion-2.4.9-informational?style=flat-square)
 
 Part of the sigstore project, Rekor v2 (Rekor on tiles) is a signature transparency log
 
@@ -60,15 +60,15 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | extraVolumeMounts | list | `[]` |  |
 | extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
-| image.awsSHA | string | `"sha256:e8265beb6fc7ee49feca4fe8a10a239050d00f2963a810018d76746de721bf4e"` |  |
+| image.awsSHA | string | `"sha256:51a8b869a308818c94cffd2757d28bdb43f3af7c350472a6f813339597355617"` |  |
 | image.flavor | string | `"gcp"` |  |
-| image.gcpSHA | string | `"sha256:027075bceec28bb2f1e7462728c07b8c2d076f52fe8a325ce3a41672599aa96f"` |  |
-| image.gcpcloudsqlSHA | string | `"sha256:ba5b8e87c11ffccb9051e60d67575ea1aca35da4d7c19d58de5e85c8b50f81ee"` |  |
-| image.posixSHA | string | `"sha256:794faeab38c604f69653d588cdd57a266905cc32f779774c83926880c6f8120d"` |  |
+| image.gcpSHA | string | `"sha256:b0ce99091e2bdd6081c47697371457370519760a647d849716c3d05ad58659fc"` |  |
+| image.gcpcloudsqlSHA | string | `"sha256:4bc76db070cb0c667ab811130376901ed26d8b1c82623d51559406b0581772a2"` |  |
+| image.posixSHA | string | `"sha256:58eb92ebd3b7259c1c2683d593adbf623fc9ff338cc5f7dc0d596c14a2548489"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.registry | string | `"ghcr.io"` |  |
 | image.repository | string | `"sigstore/rekor-tiles"` |  |
-| image.version | string | `"v2.4.7"` |  |
+| image.version | string | `"v2.4.9"` |  |
 | imagePullSecrets | list | `[]` |  |
 | lifecycle.preStop.sleep.seconds | int | `15` |  |
 | livenessProbe.httpGet.path | string | `"/healthz"` |  |
@@ -83,6 +83,8 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | nodeSelector."iam.gke.io/gke-metadata-server-enabled" | string | `"true"` |  |
 | platform | string | `"gke"` | Target platform. Only "gke" has any effect: it requires nodeSelector to set the GKE workload-identity key (iam.gke.io/gke-metadata-server-enabled). Any other value (e.g. "aws", "posix", "gcpcloudsql") is treated identically as non-GKE, and that nodeSelector key is not required. |
 | podAnnotations | object | `{}` |  |
+| podDisruptionBudget.enabled | bool | `false` |  |
+| podDisruptionBudget.spec | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{}` |  |
 | readinessProbe.httpGet.path | string | `"/healthz"` |  |

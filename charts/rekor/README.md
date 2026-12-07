@@ -203,6 +203,8 @@ Kubernetes: `>=1.29.0-0`
 | server.podAnnotations."prometheus.io/path" | string | `"/metrics"` |  |
 | server.podAnnotations."prometheus.io/port" | string | `"2112"` |  |
 | server.podAnnotations."prometheus.io/scrape" | string | `"true"` |  |
+| server.podDisruptionBudget.enabled | bool | `false` |  |
+| server.podDisruptionBudget.spec | object | `{}` |  |
 | server.port | int | `3000` |  |
 | server.readinessProbe.failureThreshold | int | `3` |  |
 | server.readinessProbe.httpGet.path | string | `"/ping"` |  |
