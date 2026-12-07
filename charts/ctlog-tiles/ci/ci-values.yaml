@@ -3,7 +3,8 @@ image:
   flavor: posix
 namespace:
   name: default
-nodeSelector: {}
+nodeSelector:
+  iam.gke.io/gke-metadata-server-enabled: null
 podSecurityContext:
   fsGroup: 65533
 server:

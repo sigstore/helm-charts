@@ -76,31 +76,11 @@ server:
 
 ## Using the GCP backend
 
+The deployment needs to be running in a GKE cluster with workload identity
+enabled and with permission to access secrets, storage objects, and Spanner
+databases.
+
 In values.yaml, set `image.flavor` to `"gcp"`.
-
-The flavor selects the TesseraCT build and its storage backends; it does not
-select the hosting platform. To use GKE Workload Identity, enable it for the
-cluster and grant the workload permission to access secrets, storage objects,
-and Spanner databases. Configure the GKE metadata-server selector explicitly
-when running on GKE:
-
-```yml
-nodeSelector:
-  iam.gke.io/gke-metadata-server-enabled: "true"
-```
-
-The chart does not set a platform-specific node selector by default. Configure
-`nodeSelector` for your cluster as needed.
-
-The GKE NEG service annotation is disabled by default. Configure `neg` to enable
-it on a GKE Service:
-
-```yml
-neg:
-  http:
-    name: ctlog-tiles
-    port: 80
-```
 
 Create a Spanner instance and database in GCP:
 
@@ -142,9 +122,9 @@ server:
 ## Using the AWS backend
 
 In values.yaml, set `image.flavor` to `"aws"`. The flavor selects the TesseraCT
-build and AWS storage backend, not the hosting platform. The chart does not set
-a node selector or the GKE NEG service annotation by default. Configure
-`nodeSelector` for your cluster as needed.
+build and AWS storage backend, not the hosting platform. The chart's defaults
+include a GKE node selector and NEG annotation; disable both for AWS deployments
+by setting `nodeSelector` and `neg` to `null`.
 
 For static AWS credentials, create a Kubernetes Secret in the chart's namespace.
 For EKS, prefer an IAM role attached to the service account and omit the
@@ -169,6 +149,7 @@ connection, and file-based signer in values.yaml:
 image:
   flavor: aws
 nodeSelector: null
+neg: null
 serviceAccount:
   annotations:
     eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/ctlog-tiles
@@ -249,8 +230,9 @@ reads a custom S3 endpoint from `AWS_ENDPOINT_URL_S3`.
 | nameOverride | string | `""` |  |
 | namespace.create | bool | `false` |  |
 | namespace.name | string | `"ctlog-tiles-system"` |  |
-| neg | string | `nil` |  |
-| nodeSelector | object | `{}` |  |
+| neg.http.name | string | `""` |  |
+| neg.http.port | int | `80` |  |
+| nodeSelector."iam.gke.io/gke-metadata-server-enabled" | string | `"true"` |  |
 | podAnnotations | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{}` |  |

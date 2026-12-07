@@ -85,19 +85,17 @@ lifecycle:
     sleep:
       seconds: 15
 
-# Optional Kubernetes scheduling constraints; independent of image.flavor.
-# Set to null to omit the node selector.
-nodeSelector: {}
+nodeSelector:
+  iam.gke.io/gke-metadata-server-enabled: "true"   # support workload identity
 
 tolerations: []
 
 affinity: {}
 
-# Optional GKE NEG annotation configuration; disabled by default.
-neg: null
-  # http:
-  #   name: ""
-  #   port: 80
+neg:
+  http:
+    name: ""
+    port: 80
 
 # Server arguments
 server:
