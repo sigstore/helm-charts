@@ -106,7 +106,6 @@ lifecycle:
 
 nodeSelector:
   iam.gke.io/gke-metadata-server-enabled: "true"   # support workload identity
-disableNodeSelector: false
 
 tolerations: []
 

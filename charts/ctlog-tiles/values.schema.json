@@ -5,9 +5,6 @@
         "affinity": {
             "type": "object"
         },
-        "disableNodeSelector": {
-            "type": "boolean"
-        },
         "extraVolumeMounts": {
             "type": "array",
             "items": {

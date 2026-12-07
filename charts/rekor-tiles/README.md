@@ -57,7 +57,6 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
-| disableNodeSelector | bool | `false` |  |
 | extraVolumeMounts | list | `[]` |  |
 | extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
