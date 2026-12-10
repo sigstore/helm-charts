@@ -4,7 +4,7 @@ description: Scaffolding the components of the sigstore architecture
 
 type: application
 
-version: 0.6.125
+version: 0.6.126
 keywords:
   - security
   - pki
@@ -16,19 +16,19 @@ maintainers:
 
 dependencies:
   - name: fulcio
-    version: 2.11.7
+    version: 2.12.0
     repository: https://sigstore.github.io/helm-charts
     condition: fulcio.enabled
   - name: rekor
-    version: 1.8.15
+    version: 1.9.0
     repository: https://sigstore.github.io/helm-charts
     condition: rekor.enabled
   - name: trillian
-    version: 0.5.0
+    version: 0.6.0
     repository: https://sigstore.github.io/helm-charts
     condition: trillian.enabled
   - name: ctlog
-    version: 0.2.71
+    version: 0.3.0
     repository: https://sigstore.github.io/helm-charts
     condition: ctlog.enabled
   - name: tuf
@@ -36,7 +36,7 @@ dependencies:
     repository: https://sigstore.github.io/helm-charts
     condition: tuf.enabled
   - name: tsa
-    version: 2.1.8
+    version: 2.2.0
     repository: https://sigstore.github.io/helm-charts
     condition: tsa.enabled
 

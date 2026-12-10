@@ -1,0 +1,16 @@
+{{- if .Values.logServer.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  labels:
+    {{- include "trillian.logServer.labels" . | nindent 4 }}
+  name: {{ template "trillian.logServer.fullname" . }}
+{{ include "trillian.namespace" . | indent 2 }}
+spec:
+  {{- with .Values.logServer.podDisruptionBudget.spec }}
+  {{- toYaml . | nindent 2 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "trillian.logServer.matchLabels" . | nindent 6 }}
+{{- end }}

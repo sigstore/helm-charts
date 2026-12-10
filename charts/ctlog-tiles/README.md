@@ -234,6 +234,8 @@ reads a custom S3 endpoint from `AWS_ENDPOINT_URL_S3`.
 | neg.http.port | int | `80` |  |
 | nodeSelector."iam.gke.io/gke-metadata-server-enabled" | string | `"true"` |  |
 | podAnnotations | object | `{}` |  |
+| podDisruptionBudget.enabled | bool | `false` |  |
+| podDisruptionBudget.spec | object | `{}` |  |
 | podLabels | object | `{}` |  |
 | podSecurityContext | object | `{}` |  |
 | readinessProbe.httpGet.path | string | `"/healthz"` |  |

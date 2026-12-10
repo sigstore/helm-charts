@@ -139,6 +139,32 @@
                 "affinity": {
                     "type": "object"
                 },
+                "podDisruptionBudget": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "spec": {
+                            "type": "object",
+                            "properties": {
+                                "minAvailable": {
+                                    "type": ["integer", "string"]
+                                },
+                                "maxUnavailable": {
+                                    "type": ["integer", "string"]
+                                },
+                                "unhealthyPodEvictionPolicy": {
+                                    "type": "string",
+                                    "enum": ["IfHealthyBudget", "AlwaysAllow"]
+                                }
+                            },
+                            "not": {
+                                "required": ["minAvailable", "maxUnavailable"]
+                            }
+                        }
+                    }
+                },
                 "batchedQueue": {
                     "type": "boolean"
                 },
@@ -262,6 +288,32 @@
             "properties": {
                 "affinity": {
                     "type": "object"
+                },
+                "podDisruptionBudget": {
+                    "type": "object",
+                    "properties": {
+                        "enabled": {
+                            "type": "boolean"
+                        },
+                        "spec": {
+                            "type": "object",
+                            "properties": {
+                                "minAvailable": {
+                                    "type": ["integer", "string"]
+                                },
+                                "maxUnavailable": {
+                                    "type": ["integer", "string"]
+                                },
+                                "unhealthyPodEvictionPolicy": {
+                                    "type": "string",
+                                    "enum": ["IfHealthyBudget", "AlwaysAllow"]
+                                }
+                            },
+                            "not": {
+                                "required": ["minAvailable", "maxUnavailable"]
+                            }
+                        }
+                    }
                 },
                 "batchedQueue": {
                     "type": "boolean"

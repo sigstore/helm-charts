@@ -62,6 +62,12 @@ server:
   tolerations: []
   nodeSelector: {}
   affinity: {}
+  podDisruptionBudget:
+    enabled: false
+    spec: {}
+      # minAvailable: 1
+      # maxUnavailable: 1
+      # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 neg:
   http:

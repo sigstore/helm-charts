@@ -1,6 +1,6 @@
 # ctlog
 
-![Version: 0.2.72](https://img.shields.io/badge/Version-0.2.72-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.42](https://img.shields.io/badge/AppVersion-0.7.42-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.42](https://img.shields.io/badge/AppVersion-0.7.42-informational?style=flat-square)
 
 Certificate Log
 
@@ -104,6 +104,8 @@ Certificate Log
 | server.podAnnotations."prometheus.io/path" | string | `"/metrics"` |  |
 | server.podAnnotations."prometheus.io/port" | string | `"6963"` |  |
 | server.podAnnotations."prometheus.io/scrape" | string | `"true"` |  |
+| server.podDisruptionBudget.enabled | bool | `false` |  |
+| server.podDisruptionBudget.spec | object | `{}` |  |
 | server.podLabels | object | `{}` |  |
 | server.portHTTP | int | `6962` |  |
 | server.portHTTPMetrics | int | `6963` |  |

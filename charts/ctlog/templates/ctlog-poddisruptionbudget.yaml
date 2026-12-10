@@ -1,0 +1,16 @@
+{{- if .Values.server.podDisruptionBudget.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ template "ctlog.fullname" . }}
+{{ include "ctlog.namespace" . | indent 2 }}
+  labels:
+    {{- include "ctlog.labels" . | nindent 4 }}
+spec:
+  {{- with .Values.server.podDisruptionBudget.spec }}
+  {{- toYaml . | nindent 2 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "ctlog.selectorLabels" . | nindent 6 }}
+{{- end }}

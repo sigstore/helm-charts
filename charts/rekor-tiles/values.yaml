@@ -15,15 +15,15 @@ image:
   repository: sigstore/rekor-tiles
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  version: v2.4.8
-  # crane digest ghcr.io/sigstore/rekor-tiles/gcp:v2.4.8
-  gcpSHA: sha256:999fa4afe23d183d39e9746ae3da2ff6f0a9233fa1929b41d99c18b8e0f44f14
-  # crane digest ghcr.io/sigstore/rekor-tiles/posix:v2.4.8
-  posixSHA: sha256:5488ebfb391012c030e30d8ff167b87124078a53befb62ed366dd02a5331704f
-  # crane digest ghcr.io/sigstore/rekor-tiles/aws:v2.4.8
-  awsSHA: sha256:58c70528c04e2d4fe123761fa72324c6ccdedeb622bbc21fef2f3f98f6ce74bc
-  # crane digest ghcr.io/sigstore/rekor-tiles/gcpcloudsql:v2.4.8
-  gcpcloudsqlSHA: sha256:591b09acd06300b21eff43753859219cf5782692e85114db382cd60d04d32a4c
+  version: v2.4.9
+  # crane digest ghcr.io/sigstore/rekor-tiles/gcp:v2.4.9
+  gcpSHA: sha256:b0ce99091e2bdd6081c47697371457370519760a647d849716c3d05ad58659fc
+  # crane digest ghcr.io/sigstore/rekor-tiles/posix:v2.4.9
+  posixSHA: sha256:58eb92ebd3b7259c1c2683d593adbf623fc9ff338cc5f7dc0d596c14a2548489
+  # crane digest ghcr.io/sigstore/rekor-tiles/aws:v2.4.9
+  awsSHA: sha256:51a8b869a308818c94cffd2757d28bdb43f3af7c350472a6f813339597355617
+  # crane digest ghcr.io/sigstore/rekor-tiles/gcpcloudsql:v2.4.9
+  gcpcloudsqlSHA: sha256:4bc76db070cb0c667ab811130376901ed26d8b1c82623d51559406b0581772a2
 
 namespace:
   create: false
@@ -108,6 +108,13 @@ nodeSelector:
 tolerations: []
 
 affinity: {}
+
+podDisruptionBudget:
+  enabled: false
+  spec: {}
+    # minAvailable: 1
+    # maxUnavailable: 1
+    # unhealthyPodEvictionPolicy: IfHealthyBudget
 
 neg:
   http:
