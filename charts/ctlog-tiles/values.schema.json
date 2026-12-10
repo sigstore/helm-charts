@@ -471,12 +471,6 @@
                             "targetPort": {
                                 "type": "integer"
                             }
-                        },
-                        "region": {
-                            "type": "string"
-                        },
-                        "s3EndpointURL": {
-                            "type": "string"
                         }
                     }
                 },
