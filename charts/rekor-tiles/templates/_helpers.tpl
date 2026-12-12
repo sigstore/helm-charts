@@ -75,6 +75,9 @@ Server Arguments
 {{- if .Values.server.antispam.persistent }}
 - "--persistent-antispam"
 {{- end }}
+{{- if .Values.server.antispam.inMemorySize }}
+- {{ printf "--antispam-in-memory-size=%d" (.Values.server.antispam.inMemorySize | int) | quote }}
+{{- end }}
 {{- if .Values.server.antispam.maxBatchSize }}
 - {{ printf "--antispam-max-batch-size=%d" (.Values.server.antispam.maxBatchSize | int) | quote }}
 {{- end }}
