@@ -1,21 +1,21 @@
 dependencies:
 - name: fulcio
   repository: https://sigstore.github.io/helm-charts
-  version: 2.12.0
+  version: 2.12.1
 - name: rekor
   repository: https://sigstore.github.io/helm-charts
   version: 1.9.0
 - name: trillian
   repository: https://sigstore.github.io/helm-charts
-  version: 0.6.0
+  version: 0.6.1
 - name: ctlog
   repository: https://sigstore.github.io/helm-charts
-  version: 0.3.0
+  version: 0.3.1
 - name: tuf
   repository: https://sigstore.github.io/helm-charts
   version: 0.1.33
 - name: tsa
   repository: https://sigstore.github.io/helm-charts
   version: 2.2.0
-digest: sha256:ce9c68be7f265caf99c28a0139b781e49a03340f727883280535a5aed24ef609
-generated: "2026-12-05T07:30:41.193214-05:00"
+digest: sha256:4f33432cd19e748f76262e688dcbdb4753871475a73ec8171c95fcca99269dc0
+generated: "2026-12-14T12:58:29.787509-05:00"
