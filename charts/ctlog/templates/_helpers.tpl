@@ -103,6 +103,14 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Server selector labels
+*/}}
+{{- define "ctlog.server.selectorLabels" -}}
+{{ include "ctlog.selectorLabels" . }}
+app.kubernetes.io/component: server
+{{- end }}
+
+{{/*
 Server Arguments
 */}}
 {{- define "ctlog.server.args" -}}

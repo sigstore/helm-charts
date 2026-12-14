@@ -98,6 +98,14 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Server selector labels
+*/}}
+{{- define "fulcio.server.selectorLabels" -}}
+{{ include "fulcio.selectorLabels" . }}
+app.kubernetes.io/component: {{ .Values.server.name | default "server" }}
+{{- end }}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "fulcio.serviceAccountName" -}}

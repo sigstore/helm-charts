@@ -6,11 +6,12 @@ metadata:
 {{ include "ctlog.namespace" . | indent 2 }}
   labels:
     {{- include "ctlog.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
 spec:
   {{- with .Values.server.podDisruptionBudget.spec }}
   {{- toYaml . | nindent 2 }}
   {{- end }}
   selector:
     matchLabels:
-      {{- include "ctlog.selectorLabels" . | nindent 6 }}
+      {{- include "ctlog.server.selectorLabels" . | nindent 6 }}
 {{- end }}

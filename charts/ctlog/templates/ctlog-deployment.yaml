@@ -5,6 +5,7 @@ metadata:
 {{ include "ctlog.namespace" . | indent 2 }}
   labels:
     {{- include "ctlog.labels" . | nindent 4 }}
+    app.kubernetes.io/component: server
 spec:
   replicas: {{ .Values.server.replicaCount }}
   selector:
@@ -19,6 +20,7 @@ spec:
         {{- end }}
       labels:
         {{- include "ctlog.labels" . | nindent 8 }}
+        app.kubernetes.io/component: server
         {{- if .Values.server.podLabels }}
         {{ toYaml .Values.server.podLabels | nindent 8 }}
         {{- end }}
