@@ -1,3 +1,4 @@
+{{- if .Values.logSigner.enabled }}
 apiVersion: v1
 kind: Service
 metadata:
@@ -21,3 +22,4 @@ spec:
   {{- if .Values.logSigner.service.headless }}
   clusterIP: None
   {{- end }}
+{{- end }}
