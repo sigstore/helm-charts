@@ -36,6 +36,9 @@ server:
     name: ""
     annotations: {}
     mountToken: true
+  extraInitContainers: []
+  extraVolumeMounts: []
+  extraVolumes: []
   service:
     type: ClusterIP
     ports:
