@@ -6,11 +6,12 @@ metadata:
 {{ include "fulcio.namespace" . | indent 2 }}
   labels:
     {{- include "fulcio.labels" . | nindent 4 }}
+    app.kubernetes.io/component: {{ .Values.server.name | default "server" }}
 spec:
   {{- with .Values.server.podDisruptionBudget.spec }}
   {{- toYaml . | nindent 2 }}
   {{- end }}
   selector:
     matchLabels:
-      {{- include "fulcio.selectorLabels" . | nindent 6 }}
+      {{- include "fulcio.server.selectorLabels" . | nindent 6 }}
 {{- end }}
