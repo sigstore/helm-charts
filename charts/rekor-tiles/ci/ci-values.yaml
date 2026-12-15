@@ -9,7 +9,7 @@ nodeSelector:
 podSecurityContext:
   fsGroup: 65533
 server:
-  tesseraLifecycle:
+  serverConfig:
     tileCacheSize: 512
   posix:
     storageDir:

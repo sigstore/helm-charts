@@ -98,9 +98,6 @@ Server Arguments
 {{- if .Values.server.tesseraLifecycle.pushbackMaxOutstanding }}
 - {{ printf "--pushback-max-outstanding=%d" (.Values.server.tesseraLifecycle.pushbackMaxOutstanding | int) | quote }}
 {{- end }}
-{{- if .Values.server.tesseraLifecycle.tileCacheSize }}
-- {{ printf "--tile-cache-size=%d" (.Values.server.tesseraLifecycle.tileCacheSize | int) | quote }}
-{{- end }}
 {{- end }}
 {{- if .Values.server.clientSigningAlgorithms }}
 - {{ printf "--client-signing-algorithms=%s" .Values.server.clientSigningAlgorithms | quote }}
@@ -147,6 +144,9 @@ Server Arguments
 {{- if .Values.server.serverConfig }}
 {{- if .Values.server.serverConfig.maxRequestBodySize }}
 - {{ printf "--max-request-body-size=%d" (.Values.server.serverConfig.maxRequestBodySize | int) | quote }}
+{{- end }}
+{{- if .Values.server.serverConfig.tileCacheSize }}
+- {{ printf "--tile-cache-size=%d" (.Values.server.serverConfig.tileCacheSize | int) | quote }}
 {{- end }}
 {{- if .Values.server.serverConfig.timeout }}
 - {{ printf "--server-timeout=%s" .Values.server.serverConfig.timeout | quote }}
