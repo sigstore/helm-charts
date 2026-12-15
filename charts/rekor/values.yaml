@@ -121,8 +121,8 @@ server:
     registry: ghcr.io
     repository: sigstore/rekor/rekor-server
     pullPolicy: IfNotPresent
-    # crane digest ghcr.io/sigstore/rekor/rekor-server:v1.6.5
-    version: v1.6.5@sha256:29ee6c1e9393760a685c84edd8d931afd35ebfe0b99367ff5447ef3d4d335090
+    # crane digest ghcr.io/sigstore/rekor/rekor-server:v1.6.6
+    version: v1.6.6@sha256:a5205bef21b06ead0a0b1977ed7c262facdecda19f74177d9152110076883fde
   # -- KMS type for signing key (possible values: "" / "none", "aws")
   kmsType: none
   # -- AWS region if using AWS KMS for signing key
