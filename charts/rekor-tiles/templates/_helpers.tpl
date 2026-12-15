@@ -98,6 +98,9 @@ Server Arguments
 {{- if .Values.server.tesseraLifecycle.pushbackMaxOutstanding }}
 - {{ printf "--pushback-max-outstanding=%d" (.Values.server.tesseraLifecycle.pushbackMaxOutstanding | int) | quote }}
 {{- end }}
+{{- if .Values.server.tesseraLifecycle.tileCacheSize }}
+- {{ printf "--tile-cache-size=%d" (.Values.server.tesseraLifecycle.tileCacheSize | int) | quote }}
+{{- end }}
 {{- end }}
 {{- if .Values.server.clientSigningAlgorithms }}
 - {{ printf "--client-signing-algorithms=%s" .Values.server.clientSigningAlgorithms | quote }}
