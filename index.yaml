@@ -12797,6 +12797,36 @@ entries:
   - annotations:
       artifacthub.io/images: |
         - name: rekor-tiles-gcp
+          image: ghcr.io/sigstore/rekor-tiles/gcp:v2.4.11@sha256:bca6473ae9a853092b37bdfe2230ccc9c2704c8a2ed69b9eae5f61b4cebe8207
+        - name: rekor-tiles-posix
+          image: ghcr.io/sigstore/rekor-tiles/posix:v2.4.11@sha256:55ca133864486dbd5257751edbd57999c530566c03005bbfa7cf4f7f7890b021
+        - name: rekor-tiles-aws
+          image: ghcr.io/sigstore/rekor-tiles/aws:v2.4.11@sha256:6953ef3e80d318dd2e4ab2ba38fcf64acdbbd488c3fed2f2582b44d9610a58d6
+        - name: rekor-tiles-gcpcloudsql
+          image: ghcr.io/sigstore/rekor-tiles/gcpcloudsql:v2.4.11@sha256:2100e449596b8565d9228bcee7b2fdf1e555d9cdb16fa9d4c3f5d0cf00a3a27d
+      artifacthub.io/license: Apache-2.0
+    apiVersion: v2
+    appVersion: 2.4.11
+    created: "2026-12-15T01:36:22.062825805Z"
+    description: Part of the sigstore project, Rekor v2 (Rekor on tiles) is a signature
+      transparency log
+    digest: 5cdc56e6889a28092e3c74ed36e183bb914f51dcb79ee0cc09f2cbcf601c38d6
+    home: https://sigstore.dev/
+    keywords:
+    - security
+    - transparency logs
+    maintainers:
+    - name: The Sigstore Authors
+    name: rekor-tiles
+    sources:
+    - https://github.com/sigstore/rekor-tiles
+    type: application
+    urls:
+    - https://github.com/sigstore/helm-charts/releases/download/rekor-tiles-1.6.0/rekor-tiles-1.6.0.tgz
+    version: 1.6.0
+  - annotations:
+      artifacthub.io/images: |
+        - name: rekor-tiles-gcp
           image: ghcr.io/sigstore/rekor-tiles/gcp:v2.4.10@sha256:1521c91ec884ac773e68bfc51b06f27dab682d609a00fd076230c491fc9e1e66
         - name: rekor-tiles-posix
           image: ghcr.io/sigstore/rekor-tiles/posix:v2.4.10@sha256:6811498bc32d1d304fbbfe08c2b99c551ec995b61d84bf3cd672a5ba7fba4cd3
@@ -28047,4 +28077,4 @@ entries:
     urls:
     - https://github.com/sigstore/helm-charts/releases/download/updatetree-0.0.1/updatetree-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-14T18:05:07.587778171Z"
+generated: "2026-12-15T01:36:22.064222229Z"
