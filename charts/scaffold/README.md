@@ -2,7 +2,7 @@
 
 <!-- This README.md is generated. Please edit README.md.gotmpl -->
 
-![Version: 0.6.127](https://img.shields.io/badge/Version-0.6.127-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 0.6.128](https://img.shields.io/badge/Version-0.6.128-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 Scaffolding the components of the sigstore architecture
 
@@ -38,7 +38,7 @@ helm uninstall [RELEASE_NAME]
 |------------|------|---------|
 | https://sigstore.github.io/helm-charts | ctlog | 0.3.1 |
 | https://sigstore.github.io/helm-charts | fulcio | 2.12.1 |
-| https://sigstore.github.io/helm-charts | rekor | 1.9.0 |
+| https://sigstore.github.io/helm-charts | rekor | 1.9.1 |
 | https://sigstore.github.io/helm-charts | trillian | 0.6.1 |
 | https://sigstore.github.io/helm-charts | tsa | 2.2.0 |
 | https://sigstore.github.io/helm-charts | tuf | 0.1.33 |
