@@ -119,6 +119,7 @@ leasescleanup:
     #   drop:
     #     - ALL
   automountServiceAccountToken: true
+  ttlSecondsAfterFinished: 3600
 
 ## common node selector for all the pods
 commonNodeSelector: {}
