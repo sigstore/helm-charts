@@ -186,3 +186,5 @@ server:
   extraEnv: []
     # - name: MY_VAR
     #   value: "my-value"
+  extraVolumes: []
+  extraVolumeMounts: []

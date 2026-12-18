@@ -75,7 +75,7 @@ spec:
             {{- toYaml .Values.lifecycle | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-{{- if or .Values.server.signer.file .Values.server.grpcSvcTLS .Values.server.signer.tink .Values.server.witnessing .Values.server.identity (.Values.server.posix).storageDir }}
+{{- if or .Values.server.signer.file .Values.server.grpcSvcTLS .Values.server.signer.tink .Values.server.witnessing .Values.server.identity (.Values.server.posix).storageDir .Values.server.extraVolumeMounts }}
           volumeMounts:
 {{- end }}
 {{- if .Values.server.signer.file }}
@@ -104,8 +104,11 @@ spec:
             - name: {{ .Values.server.posix.storageDir.name }}
               mountPath: {{ .Values.server.posix.storageDir.path }}
 {{- end }}
+{{- with .Values.server.extraVolumeMounts }}
+{{- toYaml . | nindent 12 }}
+{{- end }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
-{{- if or .Values.server.signer.file .Values.server.grpcSvcTLS .Values.server.signer.tink .Values.server.witnessing .Values.server.identity (.Values.server.posix).storageDir }}
+{{- if or .Values.server.signer.file .Values.server.grpcSvcTLS .Values.server.signer.tink .Values.server.witnessing .Values.server.identity (.Values.server.posix).storageDir .Values.server.extraVolumes }}
       volumes:
 {{- end }}
 {{- if ((.Values.server.signer.file).secret).name }}
@@ -144,6 +147,9 @@ spec:
 {{- if ((.Values.server.posix).storageDir).volume }}
         - name: {{ .Values.server.posix.storageDir.name -}}
           {{- toYaml .Values.server.posix.storageDir.volume | nindent 10 }}
+{{- end }}
+{{- with .Values.server.extraVolumes }}
+{{- toYaml . | nindent 8 }}
 {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
