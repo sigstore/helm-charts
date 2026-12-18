@@ -101,7 +101,7 @@ spec:
             {{- with .Values.server.extraEnv }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
-{{- if or ((.Values.server.posix).privateKey).secret ((.Values.server.aws).signer).files (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing }}
+{{- if or ((.Values.server.posix).privateKey).secret ((.Values.server.aws).signer).files (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing .Values.server.extraVolumeMounts }}
           volumeMounts:
 {{- end }}
 {{- if ((.Values.server.posix).privateKey).secret }}
@@ -127,8 +127,11 @@ spec:
             - name: witness-config
               mountPath: /etc/witness-config
 {{- end }}
+{{- with .Values.server.extraVolumeMounts }}
+{{- toYaml . | nindent 12 }}
+{{- end }}
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
-{{- if or ((.Values.server.posix).privateKey).secret ((.Values.server.aws).signer).files (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing }}
+{{- if or ((.Values.server.posix).privateKey).secret ((.Values.server.aws).signer).files (.Values.server.fulcio).configMap (.Values.server.posix).storageDir .Values.server.witnessing .Values.server.extraVolumes }}
       volumes:
 {{- end }}
 {{- if ((.Values.server.posix).privateKey).secret }}
@@ -165,6 +168,9 @@ spec:
         - name: witness-config
           configMap:
             name: {{ .Values.server.witnessing.configMapName }}
+{{- end }}
+{{- with .Values.server.extraVolumes }}
+{{- toYaml . | nindent 8 }}
 {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
