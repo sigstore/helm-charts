@@ -214,8 +214,6 @@ reads a custom S3 endpoint from `AWS_ENDPOINT_URL_S3`.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
-| extraVolumeMounts | list | `[]` |  |
-| extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
 | image.awsSHA | string | `"sha256:3f62d509f704ec50ef7288eefa8f6044b15b453c8f4bec346a8006378b726f1d"` |  |
 | image.flavor | string | `"posix"` |  |
@@ -253,6 +251,8 @@ reads a custom S3 endpoint from `AWS_ENDPOINT_URL_S3`.
 | server.aws | object | `{}` |  |
 | server.extraArgs | list | `[]` |  |
 | server.extraEnv | list | `[]` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.fulcio.configMap.key | string | `"fulcio"` |  |
 | server.fulcio.configMap.mountPath | string | `"/etc/fulcio"` |  |
 | server.fulcio.configMap.mountSubPath | string | `"roots.pem"` |  |
