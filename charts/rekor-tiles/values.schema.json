@@ -452,12 +452,26 @@
         "extraEnv": {
           "type": "array",
           "items": {}
+        },
+        "extraVolumeMounts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "extraVolumes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         }
       },
       "required": [
         "antispam",
         "extraArgs",
         "extraEnv",
+        "extraVolumeMounts",
+        "extraVolumes",
         "gcp",
         "grpc",
         "grpcSvcTLS",
