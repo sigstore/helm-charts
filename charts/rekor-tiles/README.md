@@ -57,8 +57,6 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
-| extraVolumeMounts | list | `[]` |  |
-| extraVolumes | list | `[]` |  |
 | fullnameOverride | string | `""` |  |
 | image.awsSHA | string | `"sha256:6953ef3e80d318dd2e4ab2ba38fcf64acdbbd488c3fed2f2582b44d9610a58d6"` |  |
 | image.flavor | string | `"gcp"` |  |
@@ -100,6 +98,8 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 | server.aws | object | `{}` |  |
 | server.extraArgs | list | `[]` |  |
 | server.extraEnv | list | `[]` |  |
+| server.extraVolumeMounts | list | `[]` |  |
+| server.extraVolumes | list | `[]` |  |
 | server.gcp | object | `{}` |  |
 | server.gcpcloudsql | object | `{}` |  |
 | server.grpc.port | string | `"3001"` |  |
