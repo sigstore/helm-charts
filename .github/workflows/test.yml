@@ -52,7 +52,7 @@ jobs:
 
       - name: Setup Cluster
         if: steps.changes.outputs.charts == 'true'
-        uses: chainguard-dev/actions/setup-kind@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+        uses: chainguard-dev/actions/setup-kind@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
         with:
           k8s-version: 1.36.x
           kind-version: 0.33.0
@@ -111,4 +111,4 @@ jobs:
 
       - name: Collect diagnostics and upload
         if: ${{ failure() }}
-        uses: chainguard-dev/actions/kind-diag@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+        uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
