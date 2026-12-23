@@ -2,7 +2,7 @@
 
 <!-- This README.md is generated. Please edit README.md.gotmpl -->
 
-![Version: 1.6.1](https://img.shields.io/badge/Version-1.6.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.11](https://img.shields.io/badge/AppVersion-2.4.11-informational?style=flat-square)
+![Version: 1.6.2](https://img.shields.io/badge/Version-1.6.2-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.4.12](https://img.shields.io/badge/AppVersion-2.4.12-informational?style=flat-square)
 
 Part of the sigstore project, Rekor v2 (Rekor on tiles) is a signature transparency log
 
@@ -58,15 +58,15 @@ If using Tink or another KMS, provide the KMS configuration through values.yaml.
 |-----|------|---------|-------------|
 | affinity | object | `{}` |  |
 | fullnameOverride | string | `""` |  |
-| image.awsSHA | string | `"sha256:6953ef3e80d318dd2e4ab2ba38fcf64acdbbd488c3fed2f2582b44d9610a58d6"` |  |
+| image.awsSHA | string | `"sha256:650615b7f825e4437d0ea0ef36b3f477939464a7e10fb27411620cc632b0766e"` |  |
 | image.flavor | string | `"gcp"` |  |
-| image.gcpSHA | string | `"sha256:bca6473ae9a853092b37bdfe2230ccc9c2704c8a2ed69b9eae5f61b4cebe8207"` |  |
-| image.gcpcloudsqlSHA | string | `"sha256:2100e449596b8565d9228bcee7b2fdf1e555d9cdb16fa9d4c3f5d0cf00a3a27d"` |  |
-| image.posixSHA | string | `"sha256:55ca133864486dbd5257751edbd57999c530566c03005bbfa7cf4f7f7890b021"` |  |
+| image.gcpSHA | string | `"sha256:a67839f9aaeecf402bda1f3e462ecb9d7ca419b9ec5ca09988bc125f5e4f85d9"` |  |
+| image.gcpcloudsqlSHA | string | `"sha256:14a866f48cf13a022d9ffbdf8fffd88136114eef296bcab5fd076cc38059218a"` |  |
+| image.posixSHA | string | `"sha256:6ae2f44ef6dd5520d5ef3ad6054d02c132c112a84e0b9717ecf1481e86dc570a"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.registry | string | `"ghcr.io"` |  |
 | image.repository | string | `"sigstore/rekor-tiles"` |  |
-| image.version | string | `"v2.4.11"` |  |
+| image.version | string | `"v2.4.12"` |  |
 | imagePullSecrets | list | `[]` |  |
 | lifecycle.preStop.sleep.seconds | int | `15` |  |
 | livenessProbe.httpGet.path | string | `"/healthz"` |  |
