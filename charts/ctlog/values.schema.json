@@ -511,19 +511,39 @@
         "trillian": {
             "type": "object",
             "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "namespace": {
+                    "type": ["object", "string"],
+                    "properties": {
+                        "name": {
+                            "type": "string"
+                        },
+                        "create": {
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "forceNamespace": {
+                    "type": "string"
+                },
+                "fullnameOverride": {
+                    "type": "string"
+                },
                 "logServer": {
                     "type": "object",
                     "properties": {
                         "name": {
                             "type": "string"
                         },
+                        "fullnameOverride": {
+                            "type": "string"
+                        },
                         "portRPC": {
                             "type": "integer"
                         }
                     }
-                },
-                "namespace": {
-                    "type": "string"
                 }
             }
         }
