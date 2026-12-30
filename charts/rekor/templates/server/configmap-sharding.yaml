@@ -7,4 +7,4 @@ metadata:
     {{- include "rekor.server.labels" . | nindent 4 }}
 data:
   {{ .Values.server.sharding.filename }}: |
-    {{ .Values.server.sharding.contents }}
+    {{- .Values.server.sharding.contents | nindent 4 }}
