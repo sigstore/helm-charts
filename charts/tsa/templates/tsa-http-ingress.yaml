@@ -26,9 +26,10 @@ spec:
             pathType: {{ default "Prefix" .pathType }}
             backend: {{- include "tsa.server.ingress.backend" (list $ . $.Values.server.svcPort) | nindent 14 }}
     {{- end }}
-{{- if .Values.server.ingress.tls }}
+{{- $tls := .Values.server.ingress.http.tls | default .Values.server.ingress.tls }}
+{{- if $tls }}
   tls:
-    {{- range .Values.server.ingress.tls }}
+    {{- range $tls }}
     - hosts:
       {{- range .hosts }}
       - {{ . | quote }}
