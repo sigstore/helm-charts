@@ -42,6 +42,18 @@ Define the ctlog.namespace template if set with forceNamespace or .Release.Names
 {{- end -}}
 
 {{/*
+External Trillian deployments may still use the original namespace string.
+The dependency chart reserves namespace for its name/create settings.
+*/}}
+{{- define "ctlog.trillianAddress" -}}
+{{- $namespace := .Values.trillian.forceNamespace -}}
+{{- if kindIs "string" .Values.trillian.namespace -}}
+{{- $namespace = .Values.trillian.namespace -}}
+{{- end -}}
+{{- printf "%s.%s:%v" .Values.trillian.logServer.name $namespace .Values.trillian.logServer.portRPC -}}
+{{- end -}}
+
+{{/*
 Create a fully qualified createctconfig name.
 We truncate at 63 chars because some Kubernetes name fields are limited to this (by the DNS naming spec).
 */}}
