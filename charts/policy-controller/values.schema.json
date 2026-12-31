@@ -148,6 +148,11 @@
           "required": [],
           "title": "resources",
           "type": "object"
+        },
+        "ttlSecondsAfterFinished": {
+          "default": 3600,
+          "title": "ttlSecondsAfterFinished",
+          "type": "integer"
         }
       },
       "required": [],
